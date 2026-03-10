@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | N'guessan Aser Étienne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #050505;
+            --bg-card: #0d0d12;
+            --primary-blue: #00d4ff;
+            --dark-blue: #0056b3;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --glow: 0 0 20px rgba(0, 212, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .cv-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--glow);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        /* --- COLONNE GAUCHE (Profil & Info) --- */
+        .left-column {
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding-right: 30px;
+        }
+
+        .profile-pic-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            border: 4px solid var(--bg-card);
+        }
+
+        .contact-list {
+            list-style: none;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .contact-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-list strong {
+            color: var(--text-light);
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .bar-bg {
+            height: 6px;
+            background: #1e1e24;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue);
+        }
+
+        /* --- COLONNE DROITE (Expérience & Cursus) --- */
+        .header-right {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--primary-blue), transparent);
+            opacity: 0.3;
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .summary {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 35px;
+            border-left: 2px solid #1e1e24;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-card);
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-blue);
+        }
+
+        .timeline-date {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .timeline-subtitle {
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .timeline-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    
+    <div class="left-column">
+        <div class="profile-pic-placeholder">NA</div>
+        
+        <ul class="contact-list">
+            <strong>Informations Personnelles</strong>
+            <li>📅 21 Avril 2000 (25 ans)</li>
+            <li>🌍 Ivoirienne</li>
+            <li>📍 Abidjan, Côte d'Ivoire</li>
+            
+            <strong>Contact</strong>
+            <li>📞 +225 07 99 92 37 96</li>
+            <li>📞 +33 7 74 72 00 23</li>
+            <li>✉️ asernitopiano@gmail.com</li>
+            
+            <strong>Langues</strong>
+            <li>🇫🇷 Français (Maternel)</li>
+            <li>🇬🇧 Anglais (Professionnel)</li>
+        </ul>
+
+        <h2 style="font-size: 1.1rem;">Expertises</h2>
+        
+        <div class="skill-bar">
+            <div class="skill-name"><span>Suite Adobe Intégrale</span><span>65%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 65%"></div></div>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-name"><span>Développement Web (HTML/CSS)</span><span>62%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 62%"></div></div>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-name"><span>Direction Artistique</span><span>80%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-name"><span>Gestion de Projet & Social Media</span><span>55%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 55%"></div></div>
+        </div>
+    </div>
+
+    <div class="right-column">
+        <div class="header-right">
+            <h1>N'guessan<br>Aser Étienne</h1>
+            <div class="role-title">Directeur Général & Designer Visuel</div>
+        </div>
+
+        <p class="summary">
+            Expert en communication visuelle et développement web, je conçois des identités graphiques percutantes et des interfaces esthétiques. À la tête de la direction générale d'ICL DESIGN, j'allie créativité technique et leadership pour transformer la vision de mes clients en expériences digitales et visuelles mémorables.
+        </p>
+
+        <h2>Expérience Professionnelle</h2>
+        
+        <div class="timeline-item">
+            <span class="timeline-date">2023 — Présent</span>
+            <div class="timeline-title">Directeur Général</div>
+            <div class="timeline-subtitle">ICL DESIGN</div>
+            <div class="timeline-text">Pilotage stratégique de l'agence, management des équipes créatives, et supervision de la qualité des productions visuelles et web.</div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-date">2022 — Présent</span>
+            <div class="timeline-title">Infographiste & Community Manager</div>
+            <div class="timeline-subtitle">ICL DESIGN</div>
+            <div class="timeline-text">Création de contenus graphiques sur-mesure (maîtrise totale de la Suite Adobe), animation des communautés en ligne et développement de stratégies d'engagement.</div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-date">Projet Phare</span>
+            <div class="timeline-title">Direction Artistique & Événementiel</div>
+            <div class="timeline-subtitle">LA NUIT DES AIGLES</div>
+            <div class="timeline-text">Conception de l'identité visuelle (affiches, supports de communication) et coordination logistique globale de l'événement.</div>
+        </div>
+
+        <h2>Parcours & Formation</h2>
+
+        <div class="timeline-item">
+            <span class="timeline-date">Déc. 2021 — Déc. 2025</span>
+            <div class="timeline-title">Expertise en Design Graphique</div>
+            <div class="timeline-subtitle">ICL DESIGN, Côte d'Ivoire</div>
+            <div class="timeline-text">Formation pointue en communication visuelle, typographie, théorie des couleurs et design d'interface.</div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-date">2012 — 2016</span>
+            <div class="timeline-title">Cycle Secondaire (6ème à la 3ème)</div>
+            <div class="timeline-subtitle">Obtention du BEPC en 2016</div>
+            <div class="timeline-text">
+                • <strong>2015-2016 (3ème) :</strong> Validation du cycle et consolidation des bases en communication.<br>
+                • <strong>2012-2015 (6ème à 4ème) :</strong> Développement de la rigueur analytique et de l'organisation du travail.
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-date">2005 — 2011</span>
+            <div class="timeline-title">Cycle Primaire (CP1 au CM2)</div>
+            <div class="timeline-text">Apprentissage des fondamentaux et éveil intellectuel.</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
